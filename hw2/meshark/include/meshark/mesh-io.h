@@ -10,16 +10,16 @@
 
 namespace meshark {
 struct WavefrontObj {
-  struct FaceVertex {
-    int v{-1};
-    std::optional<int> vt;
-    std::optional<int> vn;
-  };
-  std::vector<int> face_splits;
-  std::vector<FaceVertex> face_vertices;
-  std::vector<glm::vec3> positions;
-  std::vector<glm::vec2> uvs;
-  std::vector<glm::vec3> normals;
+    struct FaceVertex {
+        int v{-1};
+        std::optional<int> vt;
+        std::optional<int> vn;
+    };
+    std::vector<int> face_splits;
+    std::vector<FaceVertex> face_vertices;
+    std::vector<glm::vec3> positions;
+    std::vector<glm::vec2> uvs;
+    std::vector<glm::vec3> normals;
 };
 
 std::unique_ptr<WavefrontObj> readWavefrontObj(const std::filesystem::path &path);

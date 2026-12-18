@@ -28,51 +28,51 @@ using Vertex = VertexElement *;
 using Face = FaceElement *;
 
 struct HalfEdgeElement {
-  Vertex tip;
-  Vertex tail;
-  HalfEdge next;
-  HalfEdge twin;
-  Face face;
-  Edge edge;
+    Vertex tip;
+    Vertex tail;
+    HalfEdge next;
+    HalfEdge twin;
+    Face face;
+    Edge edge;
 };
 
 struct EdgeElement {
-  [[nodiscard]] HalfEdge halfEdge() const {
-    return he;
-  }
-  HalfEdge &halfEdge() {
-    return he;
-  }
-  [[nodiscard]] Vertex firstVertex() const {
-    return he->tip;
-  }
-  [[nodiscard]] Vertex secondVertex() const {
-    return he->tail;
-  }
- protected:
-  HalfEdge he;
+    [[nodiscard]] HalfEdge halfEdge() const {
+        return he;
+    }
+    HalfEdge &halfEdge() {
+        return he;
+    }
+    [[nodiscard]] Vertex firstVertex() const {
+        return he->tip;
+    }
+    [[nodiscard]] Vertex secondVertex() const {
+        return he->tail;
+    }
+  protected:
+    HalfEdge he;
 };
 
 struct VertexElement {
-  [[nodiscard]] HalfEdge halfEdge() const {
-    return he;
-  }
-  HalfEdge &halfEdge() {
-    return he;
-  }
- protected:
-  HalfEdge he;
+    [[nodiscard]] HalfEdge halfEdge() const {
+        return he;
+    }
+    HalfEdge &halfEdge() {
+        return he;
+    }
+  protected:
+    HalfEdge he;
 };
 
 struct FaceElement {
-  [[nodiscard]] HalfEdge halfEdge() const {
-    return he;
-  }
-  HalfEdge &halfEdge() {
-    return he;
-  }
- protected:
-  HalfEdge he;
+    [[nodiscard]] HalfEdge halfEdge() const {
+        return he;
+    }
+    HalfEdge &halfEdge() {
+        return he;
+    }
+  protected:
+    HalfEdge he;
 };
 
 ```
@@ -100,26 +100,26 @@ struct FaceElement {
 ```cpp
 template <typename T>
 struct VertexData {
-   VertexData(int size);
-   const T& operator()(Vertex v) const;
-   T& operator()(Vertex v);
-   void removeVertexData(Vertex v);
+      VertexData(int size);
+      const T& operator()(Vertex v) const;
+      T& operator()(Vertex v);
+      void removeVertexData(Vertex v);
 };
 
 template <typename T>
 struct EdgeData {
-   EdgeData(int size);
-   const T& operator()(Edge e) const;
-   T& operator()(Edge e);
-   void removeEdgeData(Edge e);
+      EdgeData(int size);
+      const T& operator()(Edge e) const;
+      T& operator()(Edge e);
+      void removeEdgeData(Edge e);
 };
 
 template <typename T>
 struct FaceData {
-   FaceData(int size);
-   const T& operator()(Face f) const;
-   T& operator()(Face f);
-   void removeFaceData(Face f);
+      FaceData(int size);
+      const T& operator()(Face f) const;
+      T& operator()(Face f);
+      void removeFaceData(Face f);
 };
 
 ```
@@ -132,11 +132,11 @@ struct FaceData {
 
 - `GeometryMesh::halfEdges()`： 返回一个范围，包含所有的半边，可以用`range-for`语法遍历所有的半边。如下：
 
-  ```cpp
-     for (HalfEdge h : mesh.halfEdges()) {
-       // do something with h...
-     }
-  ```
+    ```cpp
+          for (HalfEdge h : mesh.halfEdges()) {
+              // do something with h...
+          }
+    ```
 - `edges()`： 返回一个范围，包含所有的边，可以用`range-for`语法遍历所有的边。
 - `vertices()`： 返回一个范围，包含所有的顶点，可以用`range-for`语法遍历所有的顶点。
 - `faces()`： 返回一个范围，包含所有的面片，可以用`range-for`语法遍历所有的面片。
@@ -161,28 +161,28 @@ struct FaceData {
 ```cpp
 
 struct MeshSimplifier {
-  explicit MeshSimplifier(GeometryMesh &mesh)
-      : mesh(mesh), Q(mesh.numVertices()), edge_collapse_cost(mesh.numEdges()), num_original_edges(mesh.numEdges()) {
-  }
-  void runSimplify(Real alpha);
-  GeometryMesh &mesh;
- private:
-  EdgeData<Real> edge_collapse_cost;
-  std::multimap<Real, Edge> cost_edge_map;
-  VertexData<glm::mat4> Q;
-  [[nodiscard]] Vertex collapseEdge(Edge e);
-  void eraseEdgeMapping(Edge e);
-  int num_original_edges;
-  struct MinCostEdgeCollapsingResult {
-    Edge failed_edge;
-    bool is_collapsable;
-  };
-  MinCostEdgeCollapsingResult collapseMinCostEdge();
-  void updateVertexPos(Vertex v, const glm::vec3 &pos);
-  [[nodiscard]] glm::mat4 computeQuadricMatrix(Vertex v) const;
-  [[nodiscard]] Real computeEdgeCost(Edge e) const;
-  [[nodiscard]] glm::vec3 computeOptimalCollapsePosition(Edge e) const;
-  void updateEdgeCost(Edge e, Real updated_cost);
+    explicit MeshSimplifier(GeometryMesh &mesh)
+            : mesh(mesh), Q(mesh.numVertices()), edge_collapse_cost(mesh.numEdges()), num_original_edges(mesh.numEdges()) {
+    }
+    void runSimplify(Real alpha);
+    GeometryMesh &mesh;
+  private:
+    EdgeData<Real> edge_collapse_cost;
+    std::multimap<Real, Edge> cost_edge_map;
+    VertexData<glm::mat4> Q;
+    [[nodiscard]] Vertex collapseEdge(Edge e);
+    void eraseEdgeMapping(Edge e);
+    int num_original_edges;
+    struct MinCostEdgeCollapsingResult {
+        Edge failed_edge;
+        bool is_collapsable;
+    };
+    MinCostEdgeCollapsingResult collapseMinCostEdge();
+    void updateVertexPos(Vertex v, const glm::vec3 &pos);
+    [[nodiscard]] glm::mat4 computeQuadricMatrix(Vertex v) const;
+    [[nodiscard]] Real computeEdgeCost(Edge e) const;
+    [[nodiscard]] glm::vec3 computeOptimalCollapsePosition(Edge e) const;
+    void updateEdgeCost(Edge e, Real updated_cost);
 };
 
 ```
@@ -210,7 +210,7 @@ struct MeshSimplifier {
 ```cpp
 
 for (HalfEdge h : v->outgoingHalfEdges()) {
-  // do something with h...
+    // do something with h...
 }
 
 ```
@@ -225,16 +225,16 @@ $\text{你的任务}$
 
 1. 上述语法糖会被编译器展开为类似下面的代码（可以拿cppinsights观察一下）：
 
-   ```cpp
+      ```cpp
 
-     for (Iterator it = v->outgoingHalfEdges().begin(); it != v->outgoingHalfEdges().end(); ++it) {
-       HalfEdge h = *it;
-       // do something with h...
-     }
+          for (Iterator it = v->outgoingHalfEdges().begin(); it != v->outgoingHalfEdges().end(); ++it) {
+              HalfEdge h = *it;
+              // do something with h...
+          }
 
-   ```
+      ```
 
-   你可以参看已经实现好的`begin`和`end`，你要做的就是正确实现`++it`的操作。
+      你可以参看已经实现好的`begin`和`end`，你要做的就是正确实现`++it`的操作。
 2. 你可以参看`FaceElement`类中的`BoundaryLoop`类的实现，这个类和你要实现的类有很多相似之处，观察它的`operator++`和`operator*`的实现。
 3. 为了检查你的实现是否正确，你可以找一个顶点，遍历它的所有相邻半边，然后输出每个半边的`tip`和`tail`的信息，看看是否符合你的预期。
 4. 还有其它检查的方法，例如，你可以使用range-for计算每个顶点的度数，将其求和。如果你的实现正确，那么顶点度数之和应该是边数的两倍。
@@ -259,10 +259,10 @@ $\text{你的任务}$
 
 1. 对于一个正确的边坍缩操作，每一次肯定需要减少1个顶点。假设被坍缩的边不是边界，以此为出发点，可以知道，必然会删除两个面，3个边，6个半边。
 2. 在半边表上实现网格拓扑操作时，基本上可以分三步走：
-   - 把所有涉及到的需要修改的元素（无论是什么类型）都通通先取出来保存为变量。
-   - 修改这些变量的成员，使得它们符合新的拓扑关系。
-   - 删除那些不再需要的元素，确保它们已经不在任何其它元素的指向中。
-     按照这样的顺序操作，起码可以保证你不会因为先删除了某个元素导致其它指向它的指针/引用失效。
+      - 把所有涉及到的需要修改的元素（无论是什么类型）都通通先取出来保存为变量。
+      - 修改这些变量的成员，使得它们符合新的拓扑关系。
+      - 删除那些不再需要的元素，确保它们已经不在任何其它元素的指向中。
+          按照这样的顺序操作，起码可以保证你不会因为先删除了某个元素导致其它指向它的指针/引用失效。
 3. `MeshSimplier`本身维护了一些顶点和边的附加数据，在删除顶点和边之前，这些附加数据也需要被删除。
 4. 为了检查你的实现是否正确，你可以在一个简单的网格上进行测试并且直接可视化。或者，你也可以在坍缩完成之后检查整个网格是否还符合流形性质。试着多做几轮坍缩，确保这一步你的实现是万无一失的。
 5. 你可以在移除元素之前，先检查一下是否还有任何其它元素指向它，这样你能最早地发现问题。
