@@ -74,3 +74,5 @@ report/
 external/
 
 .vscode/
+fig/
+output/
