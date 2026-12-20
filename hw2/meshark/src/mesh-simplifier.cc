@@ -68,14 +68,48 @@ Vertex MeshSimplifier::collapseEdge(Edge e) {
     return v1;
 }
 
+static bool wouldFlipFaces(const GeometryMesh &mesh, Edge e, const glm::vec3 &pos) {
+    auto he1 = e->halfEdge();
+    auto he2 = he1->twin;
+    auto v1 = he1->tip;
+    auto v2 = he1->tail;
+    Face removed1 = he1->face;
+    Face removed2 = he2->face;
+
+    for (Vertex v : {v1, v2}) {
+        const glm::vec3 p0 = mesh.pos(v);
+        for (auto h : v->outgoingHalfEdges()) {
+            Face f = h->face;
+            if (!f || f == removed1 || f == removed2)
+                continue;
+
+            const glm::vec3 p1 = mesh.pos(h->tip);
+            const glm::vec3 p2 = mesh.pos(h->next->tip);
+            const glm::vec3 e_opp = p2 - p1;
+
+            const glm::vec3 oldN = glm::cross(p1 - p0, e_opp);
+            const glm::vec3 newN = glm::cross(p1 - pos, e_opp);
+
+            const float d = glm::dot(oldN, newN);
+            if (d <= 0.0f || glm::dot(newN, newN) < 1e-12f)
+                return true;
+        }
+    }
+    return false;
+}
+
 MeshSimplifier::MinCostEdgeCollapsingResult MeshSimplifier::collapseMinCostEdge() {
     auto min_cost_edge = cost_edge_map.begin()->second;
     bool isCollapsable = mesh.isCollapsable(min_cost_edge);
     if (isCollapsable)
     {
         auto pos = computeOptimalCollapsePosition(min_cost_edge);
-        Vertex v = collapseEdge(min_cost_edge);
-        updateVertexPos(v, pos);
+        if (wouldFlipFaces(mesh, min_cost_edge, pos)) {
+            isCollapsable = false;
+        } else {
+            Vertex v = collapseEdge(min_cost_edge);
+            updateVertexPos(v, pos);
+        }
     }
     return {min_cost_edge, isCollapsable};
 }
